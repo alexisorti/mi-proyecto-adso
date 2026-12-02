@@ -1,0 +1,27 @@
+info:
+  name: · Cambiar tipo
+  type: http
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/dev/content/{{contetId}}"
+  body:
+    type: json
+    data: '{ "type": "banner" }'
+  auth: inherit
+
+runtime:
+  variables:
+    - name: contentId
+      value: |-
+        PATCH {{baseUrl}}/api/dev/content/{{contentId}}
+        { "type": "banner" 
+    - name: contetId
+      value: 6b0a24aa011535b0314c331c
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
